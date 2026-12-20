@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 440" width="900" height="440" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#4a5568"/>
+    </marker>
+    <style>
+      .node rect { fill: #22314E; rx: 6; }
+      .node text { fill: #ffffff; font-family: "DejaVu Sans Mono", Menlo, Consolas, monospace; font-size: 13px; text-anchor: middle; dominant-baseline: central; }
+      .edge { stroke: #4a5568; stroke-width: 1.6; fill: none; marker-end: url(#arrow); }
+      .jog { stroke: #2a9d5c; stroke-dasharray: 6 4; }
+      .label { fill: #2d3748; font-size: 11px; text-anchor: middle; }
+      .title { font-size: 13px; font-weight: bold; }
+      .sub { font-size: 11px; fill: #4a5568; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="900" height="440" rx="10" fill="#f7f8fa"/>
+
+  <!-- panels -->
+  <rect x="30" y="20" width="590" height="400" rx="8" fill="#e8eef6" stroke="#22314E" stroke-width="1.2"/>
+  <text x="46" y="408" class="title" fill="#22314E">High-level PC</text>
+  <text x="152" y="408" class="sub">robotarm_core (this repo)</text>
+
+  <rect x="670" y="20" width="200" height="400" rx="8" fill="#fbefe3" stroke="#c0651d" stroke-width="1.2"/>
+  <text x="686" y="396" class="title" fill="#c0651d">RT PC</text>
+  <text x="686" y="411" class="sub">robotarm_firmware_lnx</text>
+
+  <!-- edges (drawn first, nodes on top) -->
+  <!-- gui -> control_center -->
+  <path class="edge" d="M190,108 H458"/>
+  <text x="325" y="100" class="label">arm, stop, missions</text>
+
+  <!-- gui -> motion_server, CLI -> motion_server -->
+  <path class="edge" d="M165,132 L238,202"/>
+  <path class="edge" d="M165,324 L238,254"/>
+  <text x="214" y="232" class="label" style="text-anchor:end">goals, programs</text>
+
+  <!-- motion_server -> control_center -->
+  <path class="edge" d="M345,204 L473,134"/>
+  <text x="378" y="160" class="label">mission</text>
+
+  <!-- motion_server -> move_group -->
+  <path class="edge" d="M360,228 H458"/>
+  <text x="410" y="220" class="label">plan, execute</text>
+
+  <!-- motion_server -> trajectory_smoother -->
+  <path class="edge" d="M345,252 L473,322"/>
+  <text x="372" y="300" class="label">smooth</text>
+
+  <!-- control_center -> mode_manager -->
+  <path class="edge" d="M600,108 H698"/>
+  <text x="650" y="100" class="label">set_mode</text>
+
+  <!-- mode_manager -> controllers -->
+  <path class="edge" d="M770,132 V202"/>
+  <text x="778" y="164" class="label" text-anchor="start" style="text-anchor:start">switch</text>
+  <text x="778" y="177" class="label" style="text-anchor:start">controllers</text>
+
+  <!-- move_group -> controllers -->
+  <path class="edge" d="M600,228 H698"/>
+  <text x="650" y="246" class="label">FollowJoint</text>
+  <text x="650" y="259" class="label">Trajectory</text>
+
+  <!-- controllers -> hardware -->
+  <path class="edge" d="M770,252 V322"/>
+
+  <!-- gui -> controllers: jog / impedance commands -->
+  <path class="edge jog" d="M120,84 V52 H855 V228 H842"/>
+  <text x="480" y="45" class="label" fill="#2a9d5c" style="fill:#2a9d5c">jog and impedance commands</text>
+
+  <!-- nodes -->
+  <g class="node"><rect x="50" y="84" width="140" height="48" rx="6"/><text x="120" y="108">gui</text></g>
+  <g class="node"><rect x="50" y="324" width="140" height="48" rx="6"/><text x="120" y="348">motion CLI</text></g>
+  <g class="node"><rect x="220" y="204" width="140" height="48" rx="6"/><text x="290" y="228">motion_server</text></g>
+  <g class="node"><rect x="460" y="84" width="140" height="48" rx="6"/><text x="530" y="108">control_center</text></g>
+  <g class="node"><rect x="460" y="204" width="140" height="48" rx="6"/><text x="530" y="228">move_group</text></g>
+  <g class="node"><rect x="460" y="324" width="140" height="48" rx="6"/><text x="530" y="341">trajectory_</text><text x="530" y="357">smoother</text></g>
+
+  <g class="node"><rect x="700" y="84" width="140" height="48" rx="6" style="fill:#c0651d"/><text x="770" y="108">mode_manager</text></g>
+  <g class="node"><rect x="700" y="204" width="140" height="48" rx="6" style="fill:#c0651d"/><text x="770" y="221">ros2_control</text><text x="770" y="237">controllers</text></g>
+  <g class="node"><rect x="700" y="324" width="140" height="48" rx="6" style="fill:#c0651d"/><text x="770" y="348">moteus drives</text></g>
+</svg>
